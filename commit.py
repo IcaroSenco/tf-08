@@ -21,3 +21,39 @@ class Commit:
         if self.pai is None:
             return
         self.pai.historico()
+
+
+class Repositorio:
+    # Molde de um repositorio. Ele so precisa lembrar do commit mais recente
+    # (o head): os outros sao alcancados seguindo os pais a partir dele.
+    # O contador entrega um id novo para cada commit criado.
+    def __init__(self, nome, autor):
+        self.nome = nome
+        self.autor = autor
+        self.head = None
+        self.contador = 0
+
+    # Procedimento: cria um commit novo em cima do head atual e passa a
+    # apontar o head para ele. O contador sobe antes, para o id nunca repetir.
+    def commitar(self, mensagem):
+        self.contador = self.contador + 1
+        novo_commit = Commit(self.contador, mensagem, self.autor, self.head)
+        self.head = novo_commit
+
+    # Mostra o historico do mais novo para o mais antigo.
+    # Se ainda nao ha commit, avisa e sai cedo (retorno antecipado).
+    def log(self):
+        if self.head is None:
+            print("Nenhum commit ainda")
+            return
+        self.head.historico()
+
+    # Conta os commits andando de pai em pai a partir do head, com um while,
+    # ate cair no None que fica antes do primeiro commit.
+    def total_de_commits(self):
+        total = 0
+        atual = self.head
+        while atual is not None:
+            total = total + 1
+            atual = atual.pai
+        return total
