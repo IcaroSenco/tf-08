@@ -57,3 +57,13 @@ class Repositorio:
             total = total + 1
             atual = atual.pai
         return total
+
+
+# Teste com o meu nome e RA como autor e mensagens de um projeto real meu.
+repositorio = Repositorio("laudos-sb-tech-wall", "Icaro Ferrari de Senço - 1926102")
+repositorio.log()
+repositorio.commitar("Cria a estrutura do gerador de laudos")
+repositorio.commitar("Adiciona o modelo de laudo de talude")
+repositorio.commitar("Corrige a numeracao das fotos do laudo")
+repositorio.log()
+print(repositorio.total_de_commits())
